@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/demo/game.css">
+  <script src="/demo/game.js" defer></script>
+  <title>SIGNAL · Riverside</title>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>SIGNAL</a>
+    <a href="/teacher.html">Teacher summary</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <p class="place">Riverside</p>
+      <h1 id="title"><span>Check the</span> <span>source.</span></h1>
+      <p>Help Leo check a claim before sharing it or acting on it.</p>
+      <div class="passport">
+        <p id="progress" role="status">0 of 3 stamps</p>
+        <div id="stamp-slots" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+      <div class="small-actions">
+        <button id="help" type="button">How to play</button>
+        <button id="motion" type="button" aria-pressed="false">Reduce motion</button>
+      </div>
+    </section>
+    <section class="town" aria-label="Explore Riverside">
+      <!-- Artwork sits behind real buttons. Every stall works without walking. -->
+      <div class="map" aria-label="Riverside town">
+        <div class="map-art" aria-hidden="true">
+          <div class="path path-main"></div><div class="path path-side"></div>
+          <div class="pond"></div>
+          <i class="tree tree-nw"></i><i class="tree tree-ne"></i>
+          <i class="tree tree-sw"></i><i class="tree tree-se"></i>
+        </div>
+        <p class="map-name" aria-hidden="true">Riverside Market</p>
+        <div id="stalls"></div>
+        <div id="leo" aria-hidden="true">
+          <span class="leo-shadow"></span>
+          <span class="leo-body"><span class="leo-head"></span><span class="leo-hair"></span></span>
+          <span class="leo-name">Leo</span>
+        </div>
+      </div>
+      <div class="town-controls">
+        <div>
+          <p id="guide" role="status">Loading the town…</p>
+          <p class="control-hint"><kbd>WASD</kbd> or <kbd>↑ ↓ ← →</kbd> to move · <kbd>E</kbd> opens a nearby stall</p>
+        </div>
+        <button class="primary" id="interact" type="button" disabled>Open nearby stall</button>
+      </div>
+      <p id="toast" class="toast" role="status"></p>
+    </section>
+  </main>
+  <footer>
+    <p>These cases are fictional. If something online worries you, pause and talk to a trusted adult.</p>
+    <button id="restart" class="quiet" type="button">Start again</button>
+  </footer>
+
+  <!-- Native dialogs provide focus containment and Escape without custom keyboard traps. -->
+  <dialog id="stall" aria-labelledby="claim-title">
+    <div class="dialog-top">
+      <p id="place" class="place"></p>
+      <button id="close" type="button" autofocus>Back to town</button>
+    </div>
+    <div class="dialog-content">
+      <h2 id="claim-title"></h2>
+      <p id="stall-status" role="status"></p>
+      <div id="case-body" hidden>
+        <p id="claim"></p>
+        <div id="photo-comparison" hidden>
+          <figure>
+            <img id="evidence-photo" alt="A dark fin sticks out of floodwater beside a brick shopfront arch.">
+            <figcaption>Viral repost</figcaption>
+          </figure>
+          <figure id="source-photo" hidden>
+            <img id="gallery-photo" alt="The matching photo shows the same fin and brick arch.">
+            <figcaption>Earlier Film Club gallery image</figcaption>
+          </figure>
+        </div>
+        <div class="investigation">
+          <section class="station" aria-labelledby="check-title">
+            <h3 id="check-title"><span aria-hidden="true">1</span> Check a source</h3>
+            <div id="checks" class="actions"></div>
+            <div id="clues" class="clues" aria-live="polite"></div>
+          </section>
+          <section class="station" aria-labelledby="choice-title">
+            <h3 id="choice-title"><span aria-hidden="true">2</span> Make your decision</h3>
+            <div id="choices" class="actions"></div>
+            <p id="feedback" role="status"></p>
+          </section>
+        </div>
+      </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="instructions" class="short-dialog" aria-labelledby="instructions-title">
+    <h2 id="instructions-title">How to play</h2>
+    <ol>
+      <li>Choose a stall, or walk up to it and press <kbd>E</kbd>.</li>
+      <li>Read the claim and open a separate source.</li>
+      <li>Choose what to do. You can check again and retry.</li>
+    </ol>
+    <form method="dialog"><button class="primary" autofocus>Back to town</button></form>
+    </div>
+  </dialog>
+  <dialog id="complete" class="short-dialog" aria-labelledby="complete-title">
+    <div class="finish-mark" aria-hidden="true">✓</div>
+    <h2 id="complete-title">All stalls checked</h2>
+    <p>Try the same steps next time you see a surprising claim.</p>
+    <ol><li>Pause before sharing.</li><li>Find a separate source.</li><li>Ask a trusted adult if you're unsure.</li></ol>
+    <div class="small-actions">
+      <form method="dialog"><button class="primary" autofocus>Back to town</button></form>
+      <button id="play-again" type="button">Play again</button>
+    </div>
+    </div>
+  </dialog>
+</body>
+</html>

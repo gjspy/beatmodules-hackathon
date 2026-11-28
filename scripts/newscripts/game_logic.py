@@ -1,32 +1,32 @@
+"""Keep investigation rules separate from Flask, SQLite and the map."""
 import json
 from pathlib import Path
 
-SCENARIO_FILE = Path(__file__).parent / "content" / "scenarios.json"
+# Build the path from this file so it works when launched from the repo root.
+SCENARIO_FILE = Path(__file__).resolve().parents[1] / "content" / "scenarios.json"
 
 CHECK_FIRST_NUDGE = (
-    "Good instinct! But you haven't checked anything yet. "
-    "Try one of the checks first, so you know for sure."
+    "Pausing is a good start. Open a separate source, then try this choice again."
 )
 
 
 def load_scenarios():
-    """Read scenarios.json and return a dict like {"fake-article": {...}, ...}."""
-    with open(SCENARIO_FILE, encoding="utf-8") as f:
-        data = json.load(f)
-    return {s["id"]: s for s in data["scenarios"]}
+    """Load the written cases and index them by the IDs used by the map."""
+    with SCENARIO_FILE.open(encoding="utf-8") as file:
+        data = json.load(file)
+    return {scenario["id"]: scenario for scenario in data["scenarios"]}
 
 
 def stall_list(scenarios):
-    """Short list for the town map: which stalls exist."""
+    """Give the map enough information to show the available stalls."""
     return [
-        {"id": s["id"], "stall": s["stall"], "title": s["title"]}
-        for s in scenarios.values()
+        {"id": scenario["id"], "stall": scenario["stall"], "title": scenario["title"]}
+        for scenario in scenarios.values()
     ]
 
 
 def public_view(scenario):
-    """What the player is allowed to see. Removes clues, 'safe' flags and feedback
-    so nobody can find the answers using the browser's developer tools."""
+    """Send the player the claim and labels. Clues and outcomes stay on the server."""
     return {
         "id": scenario["id"],
         "stall": scenario["stall"],
@@ -34,13 +34,13 @@ def public_view(scenario):
         "title": scenario["title"],
         "content": scenario["content"],
         "image": scenario.get("image"),
-        "checks": [{"id": c["id"], "label": c["label"]} for c in scenario["checks"]],
-        "choices": [{"id": c["id"], "text": c["text"]} for c in scenario["choices"]],
+        "checks": [{"id": check["id"], "label": check["label"]} for check in scenario["checks"]],
+        "choices": [{"id": choice["id"], "text": choice["text"]} for choice in scenario["choices"]],
     }
 
 
 def get_clue(scenario, check_id):
-    """Return the clue text for one check, or None if that check doesn't exist."""
+    """Reveal a clue only when the chosen source exists in this case."""
     for check in scenario["checks"]:
         if check["id"] == check_id:
             return check["clue"]
@@ -48,33 +48,18 @@ def get_clue(scenario, check_id):
 
 
 def judge(scenario, choice_id, checks_done):
-    """Decide the result of a choice.
-
-    checks_done = list of check IDs this player has already used in this scenario.
-    Returns None if the choice ID doesn't exist.
-
-    The core rule: you only complete a scenario if you made the safe choice
-    AND checked at least one thing first. Guessing right isn't enough.
-    """
-    choice = next((c for c in scenario["choices"] if c["id"] == choice_id), None)
+    """Award completion when a player checks a source and makes a safe choice."""
+    choice = next((choice for choice in scenario["choices"] if choice["id"] == choice_id), None)
     if choice is None:
         return None
 
-    checked_first = len(checks_done) > 0
-
-    if choice["safe"] and checked_first:
-        feedback = choice["feedback"]
-        complete = True
-    elif choice["safe"]:
-        feedback = CHECK_FIRST_NUDGE
-        complete = False
-    else:
-        feedback = choice["feedback"]
-        complete = False
-
+    # A lucky guess takes the same first step as a thoughtful pause. The nudge
+    # shows how to improve the decision and lets the learner try again.
+    checked_first = bool(checks_done)
+    safe = choice["safe"]
     return {
-        "safe": choice["safe"],
+        "safe": safe,
         "checked_first": checked_first,
-        "complete": complete,
-        "feedback": feedback,
+        "complete": safe and checked_first,
+        "feedback": CHECK_FIRST_NUDGE if safe and not checked_first else choice["feedback"],
     }
