@@ -1,0 +1,83 @@
+html {
+	
+}
+
+body {
+	background: linear-gradient(#00ff26 15vh, transparent 18vh);
+}
+
+p, td {
+	font-family: 'Silkscreen';
+}
+
+h1 {
+	font-family: "Silkscreen";
+	font-weight: bold;
+}
+
+
+div.menubar {
+	width: 100vw;
+	height: 15vh;
+
+	display: flex;
+	flex-direction: row;
+
+	justify-content: center;
+	align-items: center;
+}
+
+div.menubar > * {
+	height: fit-content;
+}
+
+
+div.menubar .left-items .logo {
+	max-width: 100px;
+	aspect-ratio: 1/1;
+}
+
+div.menubar .middle-items {
+	flex: 1;
+}
+
+div.menubar .right-items {
+	min-width: 30%;
+}
+
+
+
+main {
+	width: 100%;
+}
+
+
+div.frame {
+	width: 75vh;
+	height: 75vh;
+
+	position: relative;
+
+	justify-self: center;
+
+	border: 5px solid black;
+
+	filter: drop-shadow(1px 1px 5px black)
+}
+
+div.frame img.bkg {
+	max-width: 100%;
+	aspect-ratio: 1/1;
+
+	position: absolute;
+	z-index: -1;
+}
+
+div.frame img.char {
+	width: 50px;
+	height: 50px;
+}
+
+div.frame .elements > * {
+	position: absolute;
+}
