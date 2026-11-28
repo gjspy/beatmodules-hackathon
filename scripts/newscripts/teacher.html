@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGNAL · Teacher summary</title>
+<style>
+  body { font-family: system-ui, sans-serif; font-size: 18px; margin: 2rem; color: #1b2733; }
+  table { border-collapse: collapse; margin-top: 1rem; }
+  th, td { border: 1px solid #c5ced6; padding: 0.6rem 1rem; text-align: left; }
+  th { background: #eaf0f5; }
+  p.note { color: #4a5a68; max-width: 40rem; }
+</style>
+</head>
+<body>
+<h1>Class summary</h1>
+<p class="note">Use fictional test sessions. Checked first counts attempts where the player opened a source before answering. Retries count as new attempts.</p>
+<button id="refresh">Refresh</button>
+<table>
+  <thead><tr><th>Scenario</th><th>Answers given</th><th>Safe choices</th><th>Checked first</th></tr></thead>
+  <tbody id="rows"><tr><td colspan="4">Loading...</td></tr></tbody>
+</table>
+<script>
+  // The API sends counts. Keep display percentages here so SQLite stores only facts.
+  function percent(part, whole) {
+    return whole ? Math.round((part / whole) * 100) + "%" : "-";
+  }
+
+  async function load() {
+    const rows = document.getElementById("rows");
+    try {
+      const res = await fetch("/api/summary");
+      if (!res.ok) throw new Error('Could not load summary');
+      const data = await res.json();
+      const ids = Object.keys(data);
+      if (ids.length === 0) {
+        rows.innerHTML = '<tr><td colspan="4">No answers yet. Play the game first.</td></tr>';
+        return;
+      }
+      rows.innerHTML = "";
+      for (const id of ids) {
+        const s = data[id];
+        const tr = document.createElement("tr");
+        for (const text of [id, s.attempts, percent(s.safe, s.attempts), percent(s.checked_first, s.attempts)]) {
+          const td = document.createElement("td");
+          // Scenario names and totals are displayed as text.
+          td.textContent = text;
+          tr.appendChild(td);
+        }
+        rows.appendChild(tr);
+      }
+    } catch (err) {
+      rows.innerHTML = '<tr><td colspan="4">Could not reach the server. Is app.py running?</td></tr>';
+    }
+  }
+
+  document.getElementById("refresh").addEventListener("click", load);
+  load();
+</script>
+</body>
+</html>

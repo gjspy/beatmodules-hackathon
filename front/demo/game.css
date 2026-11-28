@@ -1,0 +1,156 @@
+/* Shared colours and sizing keep the map, passport and evidence panels consistent. */
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #19332c;
+  background: #f8f3e8;
+  --forest: #193c32;
+  --paper: #fffdf6;
+  --line: #c3c3ac;
+  --yellow: #f3d37b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+p, li { line-height: 1.5; }
+.mast, footer, main { width: min(1180px, 100% - 36px); margin-inline: auto; }
+.mast { min-height: 66px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+.mast a { color: inherit; }
+.brand { display: flex; align-items: center; gap: .58rem; font-weight: 850; letter-spacing: .18em; text-decoration: none; }
+.brand-mark { width: 1.05rem; height: 1.05rem; border: 3px solid var(--forest); transform: rotate(45deg); border-radius: 3px; }
+main { display: grid; grid-template-columns: minmax(230px, .72fr) minmax(0, 1.6fr); align-items: center; gap: clamp(20px, 4vw, 68px); padding-block: clamp(26px, 5.5vw, 80px) 26px; }
+h1, h2 { text-wrap: balance; }
+h1 { font: 700 clamp(3.1rem, 6.4vw, 6rem)/.95 Georgia, serif; letter-spacing: -.06em; margin: .18em 0; }
+.place { font-weight: 750; letter-spacing: .06em; }
+.intro > p:not(.place) { max-width: 29ch; font-size: clamp(1rem, 1.4vw, 1.15rem); }
+.passport { display: flex; flex-wrap: wrap; gap: .85rem; align-items: center; margin: 20px 0; padding: .55rem .9rem; background: #f6e7bc; border: 1px solid #d3ba78; border-radius: 11px; width: fit-content; font-weight: 725; }
+.passport p { margin: 0; }
+#stamp-slots, .small-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+#stamp-slots span { display: grid; place-items: center; font-size: .95rem; width: 24px; height: 24px; border: 1px dashed #856e3f; border-radius: 50%; }
+#stamp-slots span:not(:empty) { color: white; border: 1px solid var(--forest); background: var(--forest); }
+
+/* Big native buttons and a clear focus outline work for pointer, keyboard and touch. */
+button { min-height: 44px; border: 1px solid #677d66; color: inherit; background: var(--paper); padding: .48rem .75rem; border-radius: .55rem; font: inherit; font-weight: 650; cursor: pointer; }
+button:hover { background: #f5edce; }
+button:focus-visible, a:focus-visible { outline: 3px solid #1749a0; outline-offset: 3px; }
+button:disabled { cursor: default; background: #ebeade; color: #45574e; }
+.primary { color: white; background: var(--forest); border-color: var(--forest); }
+.primary:hover:not(:disabled) { background: #285747; }
+.quiet { background: transparent; }
+kbd { display: inline-block; font: 650 .86em system-ui, sans-serif; padding: .08em .35em; border: 1px solid #a5ab96; border-bottom-width: 2px; border-radius: 4px; background: var(--paper); }
+
+/* The background is simple CSS scenery. It never intercepts a click or touch. */
+.map {
+  height: clamp(335px, 48vw, 495px);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #294739;
+  border-radius: 17px;
+  isolation: isolate;
+  background-color: #bdce9f;
+  background-image: radial-gradient(#83946b80 1px, transparent 1.5px), linear-gradient(125deg, #d9e2b4, #aac393);
+  background-size: 17px 17px, 100% 100%;
+  box-shadow: inset 0 0 0 6px #ffffeb60, 0 6px 0 #d4d4bb;
+}
+.map-art { position: absolute; inset: 0; pointer-events: none; }
+.path { position: absolute; background: #ead3a4; border: 2px solid #c1a777; box-shadow: inset 0 0 0 4px #f1dfba; border-radius: 999px; }
+.path-main { width: 23%; height: 140%; left: 43%; top: -18%; transform: rotate(-17deg); }
+.path-side { width: 112%; height: 17%; left: -5%; top: 49%; transform: rotate(-12deg); }
+.pond { position: absolute; inset: auto 6% 7% auto; width: 20%; height: 23%; background: repeating-linear-gradient(170deg,#89b3a5 0 10px,#94b9a9 10px 12px); border: 3px solid #719080; border-radius: 47% 57% 47% 54%; box-shadow: 0 0 0 7px #cddeae; }
+.tree { position: absolute; width: clamp(25px, 5vw, 51px); aspect-ratio: 1; border-radius: 45% 58% 44% 54%; background: #5a8659; border: 2px solid #476c4a; box-shadow: 3px 7px 0 #68865d85, inset 5px 6px 0 #739864; transform: rotate(-15deg); }
+.tree-nw { left: 6%; top: 23%; }
+.tree-ne { right: 8%; top: 15%; }
+.tree-sw { left: 6%; bottom: 12%; }
+.tree-se { right: 3%; bottom: 8%; }
+.map-name { position: absolute; left: 12px; top: 9px; margin: 0; padding: .28rem .55rem; border: 1px solid #72906a; border-radius: 5px; background: #edf2d2; font-size: .82rem; font-weight: 750; }
+
+/* The marker is anchored to the map. Only its inner body bobs when Leo walks. */
+#leo, .stall-marker { position: absolute; transform: translate(-50%, -50%); }
+#leo { width: 34px; height: 42px; pointer-events: none; z-index: 2; }
+.leo-body { position: absolute; inset: 0; }
+.leo-head { position: absolute; inset: 0 4px 17px; border-radius: 48%; background: #bd784c; border: 2px solid #382e22; z-index: 1; }
+.leo-hair { position: absolute; z-index: 2; width: 13px; height: 7px; top: 7px; left: 10px; background: #30231d; border-radius: 70% 70% 35% 35%; }
+.leo-body::after { content: ''; position: absolute; inset: 19px 2px 0; border-radius: 10px 10px 6px 6px; background: #b14f43; border: 2px solid #382e22; }
+.leo-shadow { position: absolute; inset: auto -3px -3px; height: 11px; border-radius: 50%; background: #354d3880; }
+.leo-name { position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); background: var(--forest); color: white; border-radius: 4px; padding: 0 .35rem; font-size: .74rem; }
+.stall-marker { z-index: 3; display: grid; justify-items: center; gap: 3px; min-width: min(29%, 110px); max-width: 43%; padding: .48rem .5rem; box-shadow: 0 4px 0 #526b50; font-size: clamp(.82rem, 2.4vw, 1rem); }
+.stall-marker.nearby { outline: 3px solid #213c31; outline-offset: 4px; box-shadow: 0 0 0 8px var(--yellow); }
+.stall-marker:focus-visible { outline: 3px solid #1749a0; }
+.stall-marker.stamped { border: 2px solid #286442; background: #e4efd9; }
+.stall-marker.stamped::after { content: '✓'; position: absolute; top: -11px; right: -9px; padding: 0 .27rem; color: white; background: var(--forest); border-radius: 100%; }
+.town-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-top: 18px; }
+.town-controls p { margin: .24rem 0; }
+#guide { font-weight: 750; }
+.control-hint { font-size: .87rem; }
+.toast:not(:empty) { margin: .7rem 0 0; padding: .48rem .75rem; border-radius: 6px; background: #e2edd3; font-weight: 700; }
+footer { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; padding: 12px 0 24px; border-top: 1px solid var(--line); font-size: .94rem; }
+
+/* Sources, choices and feedback keep their own headings so the steps are easy to find. */
+dialog { width: min(850px, 100% - 26px); max-height: 92dvh; padding: clamp(15px, 3vw, 30px); border: 2px solid #294739; border-radius: 15px; background: var(--paper); color: inherit; box-shadow: 0 14px 45px #12251d55; }
+dialog::backdrop { background: #10231cb8; }
+.dialog-top { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; justify-content: space-between; }
+.dialog-top p, #stall-status { margin: 0; }
+#stall-status:not(:empty) { margin-block: 6px; }
+h2 { margin: 12px 0 6px; font-size: clamp(1.5rem, 4vw, 2.3rem); line-height: 1.15; }
+#claim { margin: .7em 0 1em; }
+h3 { margin: 0 0 .75rem; font-size: 1.1rem; }
+h3 span { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; background: var(--forest); color: white; border-radius: 50%; margin-right: .3rem; font-size: .85rem; }
+.investigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.station { background: #f2f2e2; border: 1px solid #cbd1b6; border-radius: 11px; padding: .85rem; }
+.actions { display: grid; align-content: start; gap: 7px; }
+.actions button { text-align: left; }
+dialog[data-busy] .actions button { cursor: progress; }
+.clues > div, #feedback:not(:empty) { margin: 10px 0 0; padding: .58rem .73rem; border-left: 4px solid #86703e; background: #faf0d6; }
+.clues > div, #feedback.earned { border-left-color: #49744f; background: #e1edd5; }
+.clues p { margin: .28em 0; }
+#photo-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: start; margin-bottom: .85rem; }
+#photo-comparison figure { margin: 0; overflow: hidden; background: #f2eee1; border: 1px solid #c5c1ac; border-radius: 8px; }
+#photo-comparison img { display: block; width: 100%; max-height: 230px; aspect-ratio: 3 / 2; object-fit: contain; background: #253631; }
+#photo-comparison figcaption { padding: .4rem .5rem; font-weight: 725; }
+.short-dialog { width: min(460px, 100% - 26px); }
+.short-dialog ol { padding-left: 1.55rem; }
+.short-dialog li + li { margin-top: .38rem; }
+.finish-mark { display: grid; place-items: center; width: 3rem; height: 3rem; color: white; background: var(--forest); border-radius: 50%; font-size: 1.55rem; }
+
+/* Animate when something happens. Reduced motion removes the decoration and keeps the state. */
+.walking .leo-body { animation: step .34s ease-in-out infinite alternate; }
+dialog[open], .reveal, #feedback.earned, .toast:not(:empty) { animation: appear .2s ease-out both; }
+@keyframes step { to { transform: translateY(-3px); } }
+@keyframes appear { from { opacity: .6; transform: translateY(5px); } }
+.reduce-motion .walking .leo-body, .reduce-motion dialog, .reduce-motion .reveal,
+.reduce-motion #feedback.earned, .reduce-motion .toast { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  /* Use the system setting while the page is loading. The button can also set it. */
+  html:not(.motion-override) .walking .leo-body, html:not(.motion-override) dialog,
+  html:not(.motion-override) .reveal, html:not(.motion-override) #feedback.earned,
+  html:not(.motion-override) .toast { animation: none; }
+}
+@media (max-width: 700px) {
+  main, .investigation { grid-template-columns: 1fr; }
+  main { gap: 18px; }
+  h1 { font-size: clamp(2.8rem, 10vw, 3.8rem); }
+  .passport { margin-block: 12px; }
+  .intro > p:not(.place) { margin: .5rem 0; }
+  footer p { margin: 0; }
+}
+
+/* Small illustrated booths make the stops recognisable by shape as well as label. */
+.stall-marker.news { --booth: #4b6b93; --awning: #c2d7ed; }
+.stall-marker.shop { --booth: #884c61; --awning: #efc6ce; }
+.stall-marker.photo { --booth: #536a42; --awning: #d4e2ad; }
+.booth { display: block; position: relative; width: 46px; height: 35px; margin: 2px 0; border: 2px solid var(--booth); border-radius: 3px 3px 5px 5px; background: #efdeb8; color: var(--booth); }
+.booth::before { content: ''; position: absolute; inset: -3px -4px auto; height: 12px; border: 2px solid var(--booth); border-radius: 3px 3px 5px 5px; background: repeating-linear-gradient(90deg, var(--awning) 0 6px, var(--booth) 6px 12px); }
+.booth-symbol { position: absolute; inset: auto 0 2px; font-size: 14px; line-height: 1; }
+#title span { display: block; }
+#title { font-size: clamp(3rem, 5.65vw, 5.4rem); }
+
+/* Keep the exit visible while the claim itself scrolls, even on small screens. */
+#stall { padding: 0; overflow: hidden; }
+#stall[open] { display: flex; flex-direction: column; }
+#stall .dialog-top { flex: none; padding: .65rem clamp(15px, 3vw, 30px); background: #f5f1e1; border-bottom: 1px solid var(--line); }
+.dialog-content { overflow: auto; padding: .35rem clamp(15px, 3vw, 30px) clamp(15px, 3vw, 30px); }
+#photo-comparison img { max-height: 185px; }
+.actions button[data-checked] { background: #e1edd5; border-color: #568263; }
+@media (max-width: 700px) {
+  #title { font-size: clamp(2.8rem, 10vw, 3.8rem); }
+}
