@@ -4,6 +4,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .coverage
+*.db
 
 # Local editor settings, exports, and reference material
 .vscode/

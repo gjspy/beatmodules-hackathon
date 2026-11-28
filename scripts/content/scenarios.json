@@ -1,0 +1,21 @@
+{
+  "scenarios": [
+    {
+      "id": "fake-article",
+      "stall": "News Stand",
+      "type": "article",
+      "title": "Famous footballer visiting Riverside High on Friday!",
+      "content": "Star striker Jay Malone will visit Riverside High this Friday to give out free signed shirts. Share this so nobody misses out!",
+      "image": null,
+      "checks": [
+        {"id": "author", "label": "Who wrote this?", "clue": "No author is named, and the website was only made 3 days ago."},
+        {"id": "other-sites", "label": "Is anyone else reporting it?", "clue": "No other news site or the school's own page mentions this visit."}
+      ],
+      "choices": [
+        {"id": "share", "text": "Share it with your group chat", "safe": false, "feedback": "It looked exciting, which is exactly why fake stories spread. Nothing backed it up, so sharing it could mislead your friends."},
+        {"id": "ignore", "text": "Ignore it", "safe": false, "feedback": "Not sharing is good, but your friends might still see it. Can you do something more helpful?"},
+        {"id": "dont-share-tell", "text": "Don't share it, and tell friends what you found", "safe": true, "feedback": "Nice. You checked the source and other sites, found nothing to back it up, and stopped it spreading."}
+      ]
+    }
+  ]
+}
