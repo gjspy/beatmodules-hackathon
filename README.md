@@ -1,6 +1,8 @@
 # SIGNAL · Riverside
 
-Help Leo investigate fictional articles, shop listings and photos before deciding what to share or do. SIGNAL is a 2D browser game for ages 11–16. Python runs the rules locally and the browser displays the town.
+Leo walks around a small market where each stall has something he might see online: a school rumour, a trainer deal or a viral photo. The game is for ages 11–16. Open a stall, check a source and decide what to do. A safe choice earns a stamp after you've checked. If you get it wrong, you can read the feedback and try again at your own pace.
+
+We started with a game about fake phone calls that imitate someone you know. We scrapped that idea when we found out Beat Modules had already made Double Take, which covers impersonation calls and messages. We kept the part we cared about most: giving players a chance to check a claim before they trust it, share it or pay for something. At the Photo Board, for example, the same picture tells a different story once you find its original caption.
 
 ## Play locally
 
@@ -31,10 +33,15 @@ Open [the game](http://127.0.0.1:8000/) or [the teacher summary](http://127.0.0.
 
 Hold WASD or the arrow keys to walk. Press **E** near a highlighted stall or tap a stall directly. Check a source, make a choice, and try again if needed. Reduce motion is available in the town. Play again starts a fresh visit.
 
-## Understand the code
+## How we built it
+
+- [HTML, CSS and JavaScript](front/) run the town, movement and stall pop-ups in the browser. Plain JavaScript keeps the setup to one server and a browser.
+- [Flask and the game rules](scripts/newscripts/) handle requests and decide when an answer earns a stamp. Keeping the rule in Python gives every stall the same check-first behaviour.
+- [Scenario text](scripts/content/scenarios.json) lives in one file so we can edit claims and clues without changing the rules. SQLite saves checks and answers so the teacher page can show how often players checked first. It counts attempts, including retries.
+
+## More detail
 
 - [Presentation run sheet](SIGNAL-PRESENTATION.md) gives Alex and Aryas the live pitch and has optional Q&A notes for George and Jack.
-
 - [Full judge walkthrough](SIGNAL-JUDGE-WALKTHROUGH.md) explains the game, the files, the design decisions and what to demonstrate.
 - [Backend README](scripts/newscripts/README.md) traces a player action through Flask, the rules and SQLite.
 - [Integration and test record](SIGNAL-PROGRESS.md) records what was tested and what remains to verify.
