@@ -4,17 +4,135 @@
       "id": "fake-article",
       "stall": "News Stand",
       "type": "article",
-      "title": "Famous footballer visiting Riverside High on Friday!",
-      "content": "Star striker Jay Malone will visit Riverside High this Friday to give out free signed shirts. Share this so nobody misses out!",
+      "title": "Star striker visiting Riverside High this Friday?",
+      "content": "Riverside Touchline claims Jay Malone is visiting on Friday to hand out signed shirts. The post asks pupils to share the news with friends.",
       "image": null,
       "checks": [
-        {"id": "author", "label": "Who wrote this?", "clue": "No author is named, and the website was only made 3 days ago."},
-        {"id": "other-sites", "label": "Is anyone else reporting it?", "clue": "No other news site or the school's own page mentions this visit."}
+        {
+          "id": "author",
+          "label": "Check who wrote it",
+          "clue": "The post names no writer or source for the visit. That tells you where to investigate, but does not settle the claim."
+        },
+        {
+          "id": "other-sites",
+          "label": "Check the club’s events page",
+          "clue": "The club lists a visit to the town sports centre next month. That event has a different date and venue."
+        },
+        {
+          "id": "school-site",
+          "label": "Open the school’s update",
+          "clue": "Riverside High’s Thursday update says there is no footballer visit this Friday and lessons will go ahead as usual."
+        }
       ],
       "choices": [
-        {"id": "share", "text": "Share it with your group chat", "safe": false, "feedback": "It looked exciting, which is exactly why fake stories spread. Nothing backed it up, so sharing it could mislead your friends."},
-        {"id": "ignore", "text": "Ignore it", "safe": false, "feedback": "Not sharing is good, but your friends might still see it. Can you do something more helpful?"},
-        {"id": "dont-share-tell", "text": "Don't share it, and tell friends what you found", "safe": true, "feedback": "Nice. You checked the source and other sites, found nothing to back it up, and stopped it spreading."}
+        {
+          "id": "share",
+          "text": "Share the original story",
+          "safe": false,
+          "feedback": "Friends could change plans for a visit that was never booked. Look at the school’s update before passing the news on."
+        },
+        {
+          "id": "ignore",
+          "text": "Tell friends the visit was cancelled",
+          "safe": false,
+          "feedback": "Calling it cancelled suggests there was a booking. Check what the school actually says happened."
+        },
+        {
+          "id": "dont-share-tell",
+          "text": "Hold the story and share the school’s update",
+          "safe": true,
+          "feedback": "Pointing to the school’s update gives friends a source they can check. Use the same approach for other event rumours."
+        }
+      ]
+    },
+    {
+      "id": "scam-shop",
+      "stall": "Trainer Shop",
+      "type": "webpage",
+      "title": "KickZone Outlet offers £120 trainers for £24",
+      "content": "A listing says only two pairs are left. The seller wants a bank transfer or gift card. The offer claims to come from KickZone.",
+      "image": null,
+      "checks": [
+        {
+          "id": "reviews",
+          "label": "Open a separate review site",
+          "clue": "Two reviewers say they paid this outlet and the trainers never arrived. The outlet’s own page only shows short five-star reviews."
+        },
+        {
+          "id": "payment",
+          "label": "Read a trusted payment guide",
+          "clue": "A payment guide says to verify who you are paying before using a transfer or gift card. Ask a trusted adult before you pay."
+        },
+        {
+          "id": "who-runs-it",
+          "label": "Visit KickZone’s official website",
+          "clue": "KickZone lists its official stores and says this outlet is unaffiliated. An outlet can copy the name without being a real branch."
+        }
+      ],
+      "choices": [
+        {
+          "id": "buy-now",
+          "text": "Pay now before the trainers sell out",
+          "safe": false,
+          "feedback": "Urgency can rush you into paying a seller you have not checked. Leave the checkout and find an independent source."
+        },
+        {
+          "id": "ask-friend",
+          "text": "Forward the deal so a friend can try it",
+          "safe": false,
+          "feedback": "Forwarding the offer could put a friend at risk. Show the claim to a trusted adult without sending a payment."
+        },
+        {
+          "id": "dont-buy",
+          "text": "Leave the checkout and ask a trusted adult",
+          "safe": true,
+          "feedback": "You paused before paying. Show a trusted adult what you found and use a seller you can verify independently."
+        }
+      ]
+    },
+    {
+      "id": "misleading-image",
+      "stall": "Photo Board",
+      "type": "image",
+      "title": "Viral post claims a shark swam down Riverside High Street",
+      "content": "The repost says the photo was taken after this week’s storm. A dark fin sticks out of floodwater near a brick shopfront arch.",
+      "image": "assets/evidence/riverside-film-prop.png",
+      "checks": [
+        {
+          "id": "image-search",
+          "label": "Look for the earlier image",
+          "clue": "Riverside Film Club posted the exact image on 14 October 2025. The brick arch matches. Its caption identifies the fin as a film prop."
+        },
+        {
+          "id": "local-news",
+          "label": "Read the local flood report",
+          "clue": "The Riverside Gazette confirms the street flooded this week. That confirms the flooding, but it gives no evidence of a shark."
+        },
+        {
+          "id": "account",
+          "label": "Trace the account’s source",
+          "clue": "The repost links to another repost. Neither gives an original date, photographer or source. Look for the first publication before trusting the caption."
+        }
+      ],
+      "choices": [
+        {
+          "id": "repost",
+          "text": "Repost it as proof of a shark",
+          "safe": false,
+          "feedback": "A real flood does not prove the caption. Check where the exact image first appeared before spreading the claim."
+        },
+        {
+          "id": "ask-real",
+          "text": "Repost it with “is this real?”",
+          "safe": false,
+          "feedback": "A question can still spread the picture and its claim. Try checking its source without reposting it."
+        },
+        {
+          "id": "report",
+          "text": "Hold off sharing until the image’s origin is clear",
+          "safe": true,
+          "feedback": "Holding off prevents an uncertain claim from spreading. If you find the original, share its source and date when correcting the claim."
+        }
       ]
     }
   ]

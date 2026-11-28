@@ -1,26 +1,44 @@
-# SIGNAL 2D · Start here
+# SIGNAL · Riverside
 
-SIGNAL is a four-person hackathon project. Build a **2D top-down desktop detective game** in **Python and Pygame**. Players aged 11–16 play as the R9-haircut child, investigate a manipulated image and a misleading article, and learn how unchecked sharing can harm people.
+Help Leo investigate fictional articles, shop listings and photos before deciding what to share or do. SIGNAL is a 2D browser game for ages 11–16. Python runs the rules locally and the browser displays the town.
 
-This kit is the team's current plan for the approved desktop direction. It includes a runnable toolchain check and the design for the game.
+## Play locally
 
-## New teammate? Do these in order
+Install [Python 3.12](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads), then open a terminal:
 
-1. **Unzip the kit.** Open the folder containing this README in VS Code or a terminal.
-2. **Install Python and Git.** Follow only your operating system's section. The setup check opens a small window and confirms Pygame and NumPy work together. [Install and test](docs/SETUP.md)
-3. **Join the real SIGNAL repository.** Accept the invitation with your own GitHub account, then clone the URL supplied by the team lead. Use your clone for team edits. [GitHub steps](docs/GITHUB.md)
-4. **Set up VS Code Live Share.** Sign in with GitHub and try joining a teammate's session. [Live Share guide](docs/LIVE-SHARE.md)
-5. **Pick up your assigned issue.** Review the case goals, your owned paths, and the starter contract before your first PR. [Game plan](docs/PLAN.md) · [Roles and timetable](docs/TASKS.md) · [Architecture](docs/ARCHITECTURE.md)
+```sh
+git clone https://github.com/gjspy/beatmodules-hackathon.git
+cd beatmodules-hackathon
+```
 
-## What's inside
+**Windows (PowerShell)**
 
-| File | Use it for |
-| --- | --- |
-| [Team card](TEAM-CARD.md) | Confirm the repo link, issue, baseline SHA, deadlines, and four role assignments. |
-| [Asset and layout brief](docs/ASSETS.md) | Block out the media lab, single child character and evidence stations with simple shapes first. |
-| [QA and release](docs/QA-RELEASE.md) | Run gameplay and accessibility checks, then prepare a clean judging handoff. |
-| [AI and manual coding workflow](docs/AI-WORKFLOW.md) | Coordinate any editor or coding agent with the same rules and paths. |
-| [Paste-ready agent prompt](prompts/TEAM-AGENT.md) | Give an agent a bounded task tied to an issue and an owner. |
-| [Verified setup](docs/VERIFICATION.md) | See the exact environment check, dependency versions and platform coverage. |
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts/newscripts/app.py
+```
 
-The team baseline is standard CPython **3.12**, with **3.13** as a supported-wheel alternative after its local setup check, Pygame **2.6.1** and NumPy **2.5.5**. The game rules use plain Python so they stay independent of graphics and array-library versions. Keep the pins aligned in a single `requirements.txt`.
+**macOS or Linux**
+
+```sh
+python3.12 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python scripts/newscripts/app.py
+```
+
+Open [the game](http://127.0.0.1:8000/) or [the teacher summary](http://127.0.0.1:8000/teacher.html) on the same computer. Keep the terminal open while playing. GitHub hosts the source and guides. The Flask server runs on your computer.
+
+Hold WASD or the arrow keys to walk. Press **E** near a highlighted stall or tap a stall directly. Check a source, make a choice, and try again if needed. Reduce motion is available in the town. Play again starts a fresh visit.
+
+## Understand the code
+
+- [Full judge walkthrough](SIGNAL-JUDGE-WALKTHROUGH.md) explains the game, the files, the design decisions and what to demonstrate.
+- [Backend README](scripts/newscripts/README.md) traces a player action through Flask, the rules and SQLite.
+- [Integration and test record](SIGNAL-PROGRESS.md) records what was tested and what remains to verify.
+
+Run the backend tests with the virtual environment's Python:
+
+```sh
+python -m unittest discover -s scripts/newscripts -p "test_*.py" -v
+```
