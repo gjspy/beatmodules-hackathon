@@ -33,6 +33,8 @@ Hold WASD or the arrow keys to walk. Press **E** near a highlighted stall or tap
 
 ## Understand the code
 
+- [Presentation run sheet](SIGNAL-PRESENTATION.md) gives Alex and Aryas the live pitch and has optional Q&A notes for George and Jack.
+
 - [Full judge walkthrough](SIGNAL-JUDGE-WALKTHROUGH.md) explains the game, the files, the design decisions and what to demonstrate.
 - [Backend README](scripts/newscripts/README.md) traces a player action through Flask, the rules and SQLite.
 - [Integration and test record](SIGNAL-PROGRESS.md) records what was tested and what remains to verify.

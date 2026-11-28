@@ -2,6 +2,8 @@
 
 Use this beside the code during the demo. The main path to practise is opening News Stand, choosing before checking, opening the school update, and trying the same choice again. Let one person show the map and another trace the request. Say which decisions and checks you personally made.
 
+Use the [two-speaker run sheet](SIGNAL-PRESENTATION.md) for the live pitch.
+
 ## What the game teaches
 
 Leo investigates fictional claims before deciding what to share or do. The player practises finding a source separate from the original claim and using it to make a safer decision. They can apply that process to an article, a shop listing and a misleading photo caption. There is no timer. A wrong choice explains a consequence and leaves the player free to try again.
@@ -14,7 +16,7 @@ From your clone or extracted GitHub ZIP, follow README.md to install Flask and l
 
 1. Walk towards News Stand with WASD. When it highlights, press E. Show the headline that appears.
 2. Pick “Hold the story and share the school’s update” right away. Explain why the guidance asks for a source and the stamp stays empty.
-3. Open the school’s update. Read the one-sentence clue and choose the same answer. The stamp fills.
+3. Open the school’s update. Read the short clue and choose the same answer. The stamp fills.
 4. Trace the Photo Board image and compare it with the earlier gallery. Move to Trainer Shop and verify the seller through the official source.
 5. Close the last stall to show the recap. Open Teacher summary and explain what “checked first” means. Show Play again if asked how a visit resets.
 
@@ -81,3 +83,19 @@ For the News Stand example, the check body contains `session_id: demo-visit`, `s
 ## Prototype boundaries
 
 The game runs locally with Python, Flask and SQLite and sends no requests to outside services during play. The cases, locations, galleries and shops displayed in the game are fictional. The summary supports a small demo or a facilitated classroom activity. A school rollout would need a plan for hosting, device checks and a decision on whether any results need to be kept.
+
+## Questions from the earlier drafts
+
+### Evidence quality across the three cases
+
+Lateral reading means looking beyond the claim to ask who published it, what the original context was and what another source can confirm. News Stand makes the distinction concrete. An unnamed author invites a further check, while the school's own update directly addresses the date. At Trainer Shop, scarcity and payment pressure are reasons to pause. The brand's official page addresses whether the outlet is affiliated. At Photo Board, the flood report confirms a flood, while the Film Club gallery identifies the prop in the image. Each source answers a different question.
+
+One check is enough for the prototype's completion rule. The next learning improvement would be asking players to choose or explain their strongest source. A teacher can try that as a discussion prompt now.
+
+### How the SQL builds the teacher view
+
+- `init_db` uses `CREATE TABLE IF NOT EXISTS` so opening the same file again preserves rows. `record_check` and `record_answer` use `INSERT` to add events and `commit()` to save them before the connection closes.
+- `get_checks` uses `WHERE session_id = ? AND scenario_id = ?` to scope the lookup. `DISTINCT` returns each source ID once even if several events exist for it. The question marks pass the IDs as values separately from the query text.
+- `get_summary` groups answer rows by case. `COUNT(*)` counts attempts. SQLite stores the outcome flags as 0 or 1, so `SUM(safe)` and `SUM(checked_first)` count the two behaviours independently.
+- After the two-answer News Stand demo with a clean database, the response is `{"attempts": 2, "safe": 2, "checked_first": 1}`. The teacher page divides those counts by attempts and displays 100% safe and 50% checked first. Both answers can come from one person.
+- The rows contain a random visit ID, case and action IDs, timestamps and answer flags. The summary returns grouped counts. There are no accounts or class separation in this local demo.
